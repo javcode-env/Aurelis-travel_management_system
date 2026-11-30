@@ -1,0 +1,20 @@
+<div class="auth-shell">
+  <div class="auth-shell__backdrop" aria-hidden="true">
+    <div class="auth-shell__orb auth-shell__orb--primary"></div>
+    <div class="auth-shell__orb auth-shell__orb--gold"></div>
+    <div class="auth-shell__grid"></div>
+  </div>
+
+  <header class="auth-shell__header">
+    <div class="auth-shell__mobile-brand">
+      <app-brand-mark [compact]="true" subtitle="Corporate Travel" />
+    </div>
+    <div class="auth-shell__actions">
+      <app-theme-toggle />
+    </div>
+  </header>
+
+  <main class="auth-shell__main">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,113 @@
+<section class="register-stage" aria-labelledby="register-heading">
+  <div class="register-card aurelis-glass">
+    <div class="register-card__header">
+      <p class="register-card__eyebrow">Onboarding</p>
+      <h1 id="register-heading" class="register-card__title">Register enterprise account</h1>
+      <p class="register-card__subtitle">
+        Create an employee account. All new accounts are assigned the <strong>EMPLOYEE</strong> role
+        by the backend. Privileged roles are granted by administrators only.
+      </p>
+    </div>
+
+    @if (errorMessage(); as message) {
+      <div class="aurelis-alert aurelis-alert--error" role="alert" aria-live="polite">
+        <span>{{ message }}</span>
+        <button type="button" class="register-card__alert-dismiss" (click)="dismissError()" aria-label="Dismiss">&times;</button>
+      </div>
+    }
+
+    @if (successMessage(); as message) {
+      <div class="aurelis-alert aurelis-alert--info" role="status" aria-live="polite">
+        <span>{{ message }}</span>
+      </div>
+      <a routerLink="/auth/login" class="aurelis-btn aurelis-btn--primary register-card__back">Sign in</a>
+    } @else {
+      <form class="register-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+        <div class="aurelis-field">
+          <label class="aurelis-label" for="reg-display-name">Full name</label>
+          <div class="aurelis-input-wrap" [class.aurelis-input-wrap--invalid]="hasError('displayName')">
+            <input
+              id="reg-display-name"
+              type="text"
+              class="aurelis-input"
+              formControlName="displayName"
+              autocomplete="name"
+              placeholder="Your full name"
+              [attr.aria-invalid]="hasError('displayName')"
+            />
+          </div>
+          @if (hasError('displayName')) {
+            <p class="aurelis-field-error" role="alert">Full name is required (max 150 characters).</p>
+          }
+        </div>
+
+        <div class="aurelis-field">
+          <label class="aurelis-label" for="reg-email">Email address</label>
+          <div class="aurelis-input-wrap" [class.aurelis-input-wrap--invalid]="hasError('email')">
+            <input
+              id="reg-email"
+              type="email"
+              class="aurelis-input"
+              formControlName="email"
+              autocomplete="email"
+              placeholder="name@company.com"
+              [attr.aria-invalid]="hasError('email')"
+            />
+          </div>
+          @if (hasError('email')) {
+            <p class="aurelis-field-error" role="alert">
+              @if (emailControl.hasError('required')) {
+                Email address is required.
+              } @else {
+                Enter a valid email address.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="aurelis-field">
+          <label class="aurelis-label" for="reg-password">Password</label>
+          <div class="aurelis-input-wrap" [class.aurelis-input-wrap--invalid]="hasError('password')">
+            <input
+              id="reg-password"
+              type="password"
+              class="aurelis-input"
+              formControlName="password"
+              autocomplete="new-password"
+              placeholder="Minimum 8 characters"
+              [attr.aria-invalid]="hasError('password')"
+            />
+          </div>
+          @if (hasError('password')) {
+            <p class="aurelis-field-error" role="alert">
+              @if (passwordControl.hasError('required')) {
+                Password is required.
+              } @else {
+                Password must be at least 8 characters.
+              }
+            </p>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="aurelis-btn aurelis-btn--primary register-form__submit"
+          [disabled]="isSubmitting()"
+          [attr.aria-busy]="isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <span class="aurelis-spinner" aria-hidden="true"></span>
+            <span>Creating account&hellip;</span>
+          } @else {
+            <span>Create account</span>
+          }
+        </button>
+      </form>
+
+      <footer class="register-card__footer">
+        <span>Already have an account?</span>
+        <a class="register-card__link" routerLink="/auth/login">Sign in</a>
+      </footer>
+    }
+  </div>
+</section>

@@ -1,0 +1,96 @@
+.auth-shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+}
+
+.auth-shell__backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-shell__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(circle at 50% 42%, #000 35%, transparent 88%);
+}
+
+.auth-shell__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+
+  &--primary {
+    width: min(44rem, 75vw);
+    height: min(44rem, 75vw);
+    top: -14rem;
+    left: -10rem;
+    background: radial-gradient(circle, var(--bg-mesh-1) 0%, transparent 70%);
+  }
+
+  &--gold {
+    width: min(36rem, 65vw);
+    height: min(36rem, 65vw);
+    right: -8rem;
+    bottom: -12rem;
+    background: radial-gradient(circle, var(--bg-mesh-2) 0%, transparent 70%);
+  }
+}
+
+.auth-shell__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+
+  @media (min-width: 1024px) {
+    padding: var(--space-6) var(--space-8) 0;
+    justify-content: flex-end;
+  }
+}
+
+.auth-shell__mobile-brand {
+  @media (min-width: 1024px) {
+    display: none;
+  }
+}
+
+.auth-shell__actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.auth-shell__main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4) var(--space-8);
+
+  @media (min-width: 768px) {
+    padding: var(--space-6) var(--space-6) var(--space-10);
+  }
+
+  @media (min-width: 1024px) {
+    padding: var(--space-6) var(--space-8) var(--space-10);
+  }
+}

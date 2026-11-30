@@ -1,0 +1,182 @@
+<section class="login-stage" aria-labelledby="login-heading">
+  <div class="login-stage__brand-pane aurelis-glass">
+    <div class="login-stage__brand-top">
+      <app-brand-mark subtitle="Enterprise Travel & Expense" />
+
+      <div class="login-stage__pill-row" aria-label="Platform capabilities">
+        <span class="login-stage__pill">Policy Governance</span>
+        <span class="login-stage__pill">Approval Workflows</span>
+        <span class="login-stage__pill">Expense Control</span>
+      </div>
+
+      <h2 class="login-stage__headline">
+        Coordinated corporate travel, built for finance and operations.
+      </h2>
+      <p class="login-stage__statement">
+        Aurelis Travel unifies employee trip requests, manager approvals, itineraries, and corporate
+        expense oversight inside one controlled internal workspace.
+      </p>
+    </div>
+
+    <div class="login-stage__visual aurelis-glass-subtle" aria-hidden="true">
+      <svg
+        class="login-stage__meridian-svg"
+        viewBox="0 0 480 210"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="routeArcA" x1="48" y1="156" x2="424" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stop-color="var(--brand-gold)" stop-opacity="0.15" />
+            <stop offset="0.5" stop-color="var(--brand-gold)" stop-opacity="0.95" />
+            <stop offset="1" stop-color="var(--brand-primary)" stop-opacity="0.35" />
+          </linearGradient>
+          <linearGradient id="routeArcB" x1="88" y1="62" x2="386" y2="164" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#60A5FA" stop-opacity="0.2" />
+            <stop offset="0.5" stop-color="#60A5FA" stop-opacity="0.85" />
+            <stop offset="1" stop-color="var(--brand-gold)" stop-opacity="0.25" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="240" cy="105" r="84" stroke="var(--meridian-stroke)" stroke-dasharray="4 4" />
+        <ellipse cx="240" cy="105" rx="150" ry="52" stroke="var(--meridian-route)" />
+        <ellipse cx="240" cy="105" rx="52" ry="84" stroke="var(--meridian-stroke)" />
+        <line x1="28" y1="105" x2="452" y2="105" stroke="var(--grid-line)" stroke-width="1.2" />
+
+        <path d="M54 152C140 52 310 38 424 62" stroke="url(#routeArcA)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M92 60C188 142 292 168 394 148" stroke="url(#routeArcB)" stroke-width="1.8" stroke-linecap="round" />
+
+        <circle cx="54" cy="152" r="4.5" fill="var(--brand-gold)" />
+        <circle cx="236" cy="68" r="5" fill="#60A5FA" />
+        <circle cx="424" cy="62" r="4.5" fill="var(--brand-gold)" />
+        <circle cx="394" cy="148" r="4" fill="#60A5FA" />
+      </svg>
+
+      <div class="login-stage__visual-caption">
+        <span class="login-stage__caption-dot"></span>
+        <span>Internal Enterprise Portal &middot; Role-Governed Access</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-card aurelis-glass">
+    <div class="login-card__header">
+      <p class="login-card__eyebrow">Workspace Access</p>
+      <h1 id="login-heading" class="login-card__title">Sign in to Aurelis Travel</h1>
+      <p class="login-card__subtitle">
+        Enter your corporate credentials to access travel and expense workflows.
+      </p>
+    </div>
+
+    @if (errorMessage(); as message) {
+      <div class="aurelis-alert aurelis-alert--error" role="alert" aria-live="polite">
+        <svg class="login-card__alert-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-.75-11.5a.75.75 0 0 1 1.5 0v4.25a.75.75 0 0 1-1.5 0V6.5Zm.75 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span class="login-card__alert-text">{{ message }}</span>
+        <button
+          type="button"
+          class="login-card__alert-dismiss"
+          (click)="dismissError()"
+          aria-label="Dismiss error message"
+        >&times;</button>
+      </div>
+    }
+
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="aurelis-field">
+        <label class="aurelis-label" for="login-email">Email address</label>
+        <div class="aurelis-input-wrap" [class.aurelis-input-wrap--invalid]="hasError('email')">
+          <input
+            id="login-email"
+            type="email"
+            class="aurelis-input"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="name@company.com"
+            [attr.aria-invalid]="hasError('email')"
+            [attr.aria-describedby]="hasError('email') ? 'login-email-error' : null"
+          />
+        </div>
+        @if (hasError('email')) {
+          <p id="login-email-error" class="aurelis-field-error" role="alert">
+            @if (emailControl.hasError('required')) {
+              Email address is required.
+            } @else if (emailControl.hasError('email')) {
+              Enter a valid corporate email address.
+            }
+          </p>
+        }
+      </div>
+
+      <div class="aurelis-field">
+        <div class="aurelis-label-row">
+          <label class="aurelis-label" for="login-password">Password</label>
+          <a
+            href="#forgot-password"
+            class="login-form__forgot"
+            aria-disabled="true"
+            title="Password recovery will be available in a future update"
+            (click)="$event.preventDefault()"
+          >Forgot password?</a>
+        </div>
+        <div class="aurelis-input-wrap" [class.aurelis-input-wrap--invalid]="hasError('password')">
+          <input
+            id="login-password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            class="aurelis-input"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            [attr.aria-invalid]="hasError('password')"
+            [attr.aria-describedby]="hasError('password') ? 'login-password-error' : null"
+          />
+          <button
+            type="button"
+            class="login-form__toggle-pw"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+            [attr.aria-pressed]="passwordVisible()"
+          >
+            @if (passwordVisible()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M10.6 10.6a2.5 2.5 0 0 0 3.5 3.5M9.9 5.2A10.7 10.7 0 0 1 12 5c5.5 0 9.3 4.2 10.5 7-.5 1.2-1.5 2.7-3 4M6.6 6.6C4.5 8 3 10.1 1.5 12c1.2 2.8 5 7 10.5 7 1.7 0 3.3-.4 4.7-1" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M1.5 12C2.7 9.2 6.5 5 12 5s9.3 4.2 10.5 7c-1.2 2.8-5 7-10.5 7S2.7 14.8 1.5 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            }
+          </button>
+        </div>
+        @if (hasError('password')) {
+          <p id="login-password-error" class="aurelis-field-error" role="alert">Password is required.</p>
+        }
+      </div>
+
+      <button
+        type="submit"
+        class="aurelis-btn aurelis-btn--primary login-form__submit"
+        [disabled]="isSubmitting()"
+        [attr.aria-busy]="isSubmitting()"
+      >
+        @if (isSubmitting()) {
+          <span class="aurelis-spinner" aria-hidden="true"></span>
+          <span>Signing in&hellip;</span>
+        } @else {
+          <span>Sign in</span>
+        }
+      </button>
+    </form>
+
+    <footer class="login-card__footer">
+      <span>Need an enterprise account?</span>
+      <a class="login-card__register-link" routerLink="/auth/register">Register workspace access</a>
+    </footer>
+  </div>
+</section>
